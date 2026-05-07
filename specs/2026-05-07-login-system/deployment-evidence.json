@@ -1,0 +1,27 @@
+{
+  "target": {
+    "provider": "Vercel",
+    "provider_status": "ready",
+    "public_url": "https://login-system-tau-eight.vercel.app",
+    "deployment_id": "login-system-tau-eight"
+  },
+  "runtime_verification": [
+    { "name": "home redirect", "method": "GET", "url": "/", "expected_status": 307, "actual_status": 307, "expected_body_contains": "/login", "actual_body_excerpt": "redirect to /login", "result": "passed" },
+    { "name": "login page", "method": "GET", "url": "/login", "expected_status": 200, "actual_status": 200, "result": "passed" },
+    { "name": "register page", "method": "GET", "url": "/register", "expected_status": 200, "actual_status": 200, "result": "passed" },
+    { "name": "dashboard guard", "method": "GET", "url": "/dashboard", "expected_status": 307, "actual_status": 307, "result": "passed" },
+    { "name": "register API", "method": "POST", "url": "/api/auth/register", "expected_status": 201, "actual_status": 201, "actual_body_excerpt": "{\"user\":{\"id\":\"c190144d-...\",\"username\":\"testuser\"}}", "result": "passed" },
+    { "name": "login API", "method": "POST", "url": "/api/auth/login", "expected_status": 200, "actual_status": 200, "result": "passed" },
+    { "name": "get me API", "method": "GET", "url": "/api/user/me", "expected_status": 200, "actual_status": 200, "actual_body_excerpt": "{\"user\":{\"id\":\"...\",\"username\":\"testuser\",\"email\":\"test@example.com\",\"createdAt\":\"2026-05-07T11:02:39.321Z\"}}", "result": "passed" },
+    { "name": "logout API", "method": "POST", "url": "/api/auth/logout", "expected_status": 200, "actual_status": 200, "actual_body_excerpt": "{\"success\":true}", "result": "passed" }
+  ],
+  "external_runner": {
+    "required": false,
+    "reason": "local curl probe succeeded",
+    "provider": "",
+    "run_url": "",
+    "result": "not_run"
+  },
+  "conclusion": "passed",
+  "known_gaps": ["无自定义域名", "无 CI/CD 自动化部署流程"]
+}
