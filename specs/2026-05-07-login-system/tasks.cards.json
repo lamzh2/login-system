@@ -1,0 +1,99 @@
+{
+  "spec": {
+    "id": "2026-05-07-login-system",
+    "title": "简单登录系统",
+    "mode": "Full",
+    "source_files": ["requirements.md", "design.md", "tasks.md"]
+  },
+  "version": "1.0",
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "项目脚手架 & Prisma Schema",
+      "status": "not_started",
+      "goal": "初始化 Next.js 项目，安装依赖，创建 Prisma Schema",
+      "risk": "R1 Low",
+      "owner": "fullstack",
+      "priority": "P0",
+      "badges": ["build-required"],
+      "requirement_trace": ["DATA-001", "DATA-002"]
+    },
+    {
+      "id": "T02",
+      "title": "认证 API（注册/登录/退出/获取用户）",
+      "status": "not_started",
+      "goal": "实现 4 个 API 路由：注册、登录、退出、获取当前用户",
+      "risk": "R2 Medium",
+      "owner": "fullstack",
+      "priority": "P0",
+      "badges": ["visible-work", "build-required"],
+      "requirement_trace": ["REQ-001", "REQ-002", "REQ-003", "REQ-006", "SEC-001", "SEC-002"]
+    },
+    {
+      "id": "T03",
+      "title": "认证中间件 & JWT 工具",
+      "status": "not_started",
+      "goal": "创建 Next.js middleware 保护 /dashboard 和 /profile 路由",
+      "risk": "R2 Medium",
+      "owner": "fullstack",
+      "priority": "P0",
+      "badges": ["build-required"],
+      "requirement_trace": ["REQ-003", "REQ-009"]
+    },
+    {
+      "id": "T04",
+      "title": "登录 & 注册页面",
+      "status": "not_started",
+      "goal": "创建登录和注册两个页面的 UI",
+      "risk": "R1 Low",
+      "owner": "frontend",
+      "priority": "P0",
+      "badges": ["visible-work", "build-required"],
+      "requirement_trace": ["REQ-001", "REQ-002", "NFR-003", "NFR-005"]
+    },
+    {
+      "id": "T05",
+      "title": "仪表盘 & 个人资料页 & 导航",
+      "status": "not_started",
+      "goal": "创建仪表盘欢迎页和个人资料页，添加导航栏",
+      "risk": "R1 Low",
+      "owner": "frontend",
+      "priority": "P0",
+      "badges": ["visible-work", "build-required"],
+      "requirement_trace": ["REQ-004", "REQ-005", "REQ-006"]
+    },
+    {
+      "id": "T06",
+      "title": "表单验证 & 错误处理",
+      "status": "not_started",
+      "goal": "添加客户端和服务端表单验证，显示友好的错误提示",
+      "risk": "R1 Low",
+      "owner": "frontend",
+      "priority": "P1",
+      "badges": ["visible-work", "build-required"],
+      "requirement_trace": ["REQ-007", "SEC-004"]
+    },
+    {
+      "id": "T07",
+      "title": "首页重定向 & 受保护路由守卫",
+      "status": "not_started",
+      "goal": "完善首页重定向逻辑和路由守卫",
+      "risk": "R1 Low",
+      "owner": "fullstack",
+      "priority": "P0",
+      "badges": ["build-required"],
+      "requirement_trace": ["REQ-009"]
+    },
+    {
+      "id": "T08",
+      "title": "数据库连接 & 生产部署",
+      "status": "not_started",
+      "goal": "创建 Neon 数据库，连接 Prisma，部署到 Vercel",
+      "risk": "R2 Medium",
+      "owner": "delivery",
+      "priority": "P0",
+      "badges": ["visible-work", "build-required"],
+      "requirement_trace": ["DATA-001", "SEC-005", "NFR-001"]
+    }
+  ]
+}

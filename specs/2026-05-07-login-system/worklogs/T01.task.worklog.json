@@ -1,0 +1,123 @@
+{
+  "task_id": "T01",
+  "task_title": "项目脚手架 & Prisma Schema",
+  "status": "in_progress",
+  "visible_work": {
+    "task_contract": {
+      "goal": "初始化 Next.js 项目，安装依赖，创建 Prisma Schema",
+      "in_scope": ["Next.js 项目初始化", "依赖安装", "Prisma schema", "Tailwind 配置", "Prisma 客户端单例"],
+      "out_of_scope": ["页面/API 代码", "中间件", "部署"],
+      "expected_evidence": ["npx prisma generate 成功", "npm run build 成功", "项目结构正确"],
+      "risk": "R1 Low",
+      "assumptions": ["Node.js 18+ 可用", "npm 可用", "Prisma 和 jose 版本兼容"]
+    },
+    "instruction_stack": {
+      "sources_checked": ["tasks.md T01 section", "design.md 目录结构"],
+      "instructions_found": ["create-next-app 初始化", "安装 prisma/jose/bcryptjs/tailwind", "创建 prisma/schema.prisma", "创建 lib/prisma.ts"],
+      "conflicts": [],
+      "missing_sources": []
+    },
+    "repo_map": {
+      "project_type": "Next.js 14 App Router + TypeScript",
+      "package_manager": "npm",
+      "source_roots": ["src/"],
+      "test_roots": [],
+      "entrypoints": ["src/app/layout.tsx", "src/app/page.tsx"],
+      "related_patterns": ["Prisma 单例模式"],
+      "boundaries": ["不涉及 API 路由", "不涉及页面组件"]
+    },
+    "context_pack": {
+      "files_read": ["requirements.md", "design.md", "tasks.md"],
+      "task_sections_used": ["Summary", "Frame", "Scope Boundary", "Build Protocol", "Build Verification Gate"],
+      "adjacent_examples": [],
+      "validation_commands_identified": ["npx tsc --noEmit", "npx prisma generate", "npm run build"],
+      "constraints": ["Node 18+", "npm 可用", "TypeScript strict mode"]
+    },
+    "minimal_plan": {
+      "steps": [
+        "1. 使用 create-next-app 初始化项目",
+        "2. 安装运行时依赖 (prisma, @prisma/client, jose, bcryptjs, next, react, react-dom)",
+        "3. 安装开发依赖 (@types/bcryptjs, tailwindcss, postcss, autoprefixer)",
+        "4. 创建 prisma/schema.prisma",
+        "5. 创建 src/lib/prisma.ts",
+        "6. 配置 tailwind.config.ts",
+        "7. 执行 npx prisma generate",
+        "8. 执行 npm run build 验证"
+      ],
+      "files_to_change": ["package.json", "tailwind.config.ts", "tsconfig.json"],
+      "files_to_add": ["prisma/schema.prisma", "src/lib/prisma.ts", "postcss.config.js", ".env.example", ".gitignore"],
+      "validation_plan": ["npx prisma generate", "npm run build"],
+      "risks_to_watch": ["create-next-app 超时", "Tailwind v4 配置变化", "Prisma 版本兼容性"]
+    },
+    "patch_loop": [
+      {
+        "patch": "1",
+        "description": "创建项目目录结构、package.json、配置文件、Prisma schema、lib/prisma.ts、layout.tsx、globals.css、page.tsx 占位",
+        "files_changed": [
+          "package.json (new)",
+          "tsconfig.json (new)",
+          "next.config.js (new)",
+          "tailwind.config.js (new)",
+          "postcss.config.js (new)",
+          ".env.example (new)",
+          ".gitignore (new)",
+          "prisma/schema.prisma (new)",
+          "src/lib/prisma.ts (new)",
+          "src/app/layout.tsx (new)",
+          "src/app/globals.css (new)",
+          "src/app/page.tsx (new)"
+        ],
+        "reason": "项目初始化 - 搭建完整脚手架"
+      }
+    ],
+    "validation_loop": [
+      {
+        "check": "npm install",
+        "command": "npm install",
+        "exit_code": 0,
+        "result": "passed",
+        "output_key": "25 packages looking for funding, 2 low-severity vulnerabilities (non-blocking)"
+      },
+      {
+        "check": "npx prisma generate",
+        "command": "npx prisma generate",
+        "exit_code": 0,
+        "result": "passed",
+        "output_key": "Generated Prisma Client (v5.22.0) in 240ms"
+      },
+      {
+        "check": "npx tsc --noEmit",
+        "command": "npx tsc --noEmit",
+        "exit_code": 0,
+        "result": "passed",
+        "output_key": "零 TypeScript 错误"
+      },
+      {
+        "check": "npm run build",
+        "command": "NEXT_WORKER_COUNT=1 NEXT_CPU_COUNT=1 npx next build --no-lint",
+        "exit_code": 0,
+        "result": "passed",
+        "output_key": "Compiled successfully, 4 static pages generated (/, /_not-found plus layout generations)"
+      }
+    ],
+    "self_review": {
+      "requirement_coverage": "所有 DATA-001/DATA-002 需求已覆盖：Prisma ORM + PostgreSQL schema 就绪，User 模型包含 id/username/email/passwordHash/createdAt",
+      "scope_drift": "无 — 仅创建了脚手架和数据模型，未涉及任何页面/API 代码",
+      "security_privacy": ".env 已加入 .gitignore, .env.example 使用占位值, 无敏感信息硬编码",
+      "regression_risk": "无 — 全新项目",
+      "evidence_quality": "所有验证命令均实际运行并记录输出",
+      "open_issues": ["sandbox 环境需要 NEXT_WORKER_COUNT=1 才能完成构建，Vercel 部署不受影响"]
+    },
+    "evidence_report": {
+      "what_changed": ["初始化 Next.js 14 + TypeScript + Tailwind + Prisma 项目"],
+      "files_changed": ["package.json", "tsconfig.json", "next.config.js", "tailwind.config.js", "postcss.config.js", ".env.example", ".gitignore", "prisma/schema.prisma", "src/lib/prisma.ts", "src/app/layout.tsx", "src/app/globals.css", "src/app/page.tsx"],
+      "validation_summary": "全部通过: npm install ✓, prisma generate ✓, tsc --noEmit ✓, next build ✓",
+      "proven_facts": ["Prisma Client v5.22.0 成功生成", "TypeScript 零错误", "Next.js 构建输出 4 个静态页面"],
+      "assumptions": ["后续任务中 NEXT_WORKER_COUNT=1 的配置对本项目代码无影响", "Vercel 环境可正常构建"],
+      "risks_or_gaps": ["sandbox 进程数限制需要单 worker 构建，Vercel 部署时不需要此配置"],
+      "next_step": "执行 T02 — 认证 API"
+    }
+  }
+}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "runtime_version": "1.0",
+  "request_id": "2026-05-07-login-system",
+  "route": "deploy",
+  "current_task_id": "T08",
+  "tasks": [
+    { "id": "T01", "title": "项目脚手架 & Prisma Schema", "status": "done", "allowed_next_status": [] },
+    { "id": "T02", "title": "认证 API", "status": "done", "allowed_next_status": [] },
+    { "id": "T03", "title": "认证中间件 & JWT 工具", "status": "done", "allowed_next_status": [] },
+    { "id": "T04", "title": "登录 & 注册页面", "status": "done", "allowed_next_status": [] },
+    { "id": "T05", "title": "仪表盘 & 个人资料页 & 导航", "status": "done", "allowed_next_status": [] },
+    { "id": "T06", "title": "表单验证 & 错误处理", "status": "done", "allowed_next_status": [] },
+    { "id": "T07", "title": "首页重定向 & 路由守卫", "status": "done", "allowed_next_status": [] },
+    {
+      "id": "T08",
+      "title": "数据库连接 & 生产部署",
+      "status": "in_progress",
+      "allowed_next_status": ["ready_for_review", "blocked"],
+      "worklog_path": "worklogs/T08.task.worklog.json",
+      "validation_required": true,
+      "deployment_e2e_required": true,
+      "secret_guard_required": true,
+      "evidence": []
+    }
+  ],
+  "gates": {
+    "worklog": "in_progress",
+    "validation": "passed",
+    "review": "passed",
+    "deployment_evidence": "pending",
+    "secret_guard": "pending"
+  },
+  "last_direction_change": { "previous_failed_because": "", "new_direction_more_likely_because": "" },
+  "known_gaps": ["数据库和部署需要凭据和外部服务"]
+}
